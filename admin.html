@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shift Desk · Admin</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261128b">
+<link rel="stylesheet" href="admin.css?v=20261128b">
+<script>try{var t=localStorage.getItem("shiftdesk:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body>
+<button type="button" class="themebtn" id="btnTheme" aria-label="Switch theme" title="Switch theme">◐</button>
+<p class="loading" id="loadView">Checking your access…</p>
+
+<div class="shell" id="adminView" hidden>
+<nav class="topnav" aria-label="Admin">
+<span class="navbrand">Shift Desk · Admin</span>
+<div class="navlinks">
+  <button type="button" class="navitem" id="navEvents" aria-current="page">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>Events</span>
+  </button>
+  <button type="button" class="navitem" id="navUsers" aria-current="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Users</span>
+  </button>
+  <button type="button" class="navitem" id="navLogout" aria-current="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    <span>Log out</span>
+  </button>
+</div>
+</nav>
+
+<section class="wrap admclock" aria-label="Current time">
+  <div>
+    <div class="clock" role="timer" aria-label="Current time"><span id="clkTime">--:--:--</span><span id="clkAmpm" class="ampm"></span></div>
+    <div class="date" id="clkDate"></div>
+  </div>
+</section>
+
+<main class="wrap" id="eventsPage">
+  <h1 class="pagetitle">Events</h1>
+  <section class="panel">
+    <h2 id="evFormTitle">Add an event</h2>
+    <div class="fields">
+      <div class="field"><label for="eTitle">Title</label><input id="eTitle" type="text" maxlength="80" autocomplete="off"></div>
+      <div class="field"><label for="eType">Event type</label>
+        <select id="eType">
+          <option value="upcoming">Upcoming Event</option>
+          <option value="regular">Regular Event</option>
+        </select>
+      </div>
+      <div class="field" id="fDay" hidden><label for="eDay">Repeats every</label>
+        <select id="eDay">
+          <option value="1">Monday</option>
+          <option value="2">Tuesday</option>
+          <option value="3">Wednesday</option>
+          <option value="4">Thursday</option>
+          <option value="5">Friday</option>
+          <option value="6" selected>Saturday</option>
+          <option value="0">Sunday</option>
+        </select>
+      </div>
+      <div class="field" id="fDate"><label for="eDate">Start date</label><input id="eDate" type="date"></div>
+      <div class="field" id="fEnd"><label for="eEnd">End date (optional)</label><input id="eEnd" type="date"></div>
+      <div class="field"><label for="eTime">Time (optional)</label><input id="eTime" type="time"></div>
+      <div class="field"><label for="eTz">Time zone</label>
+        <input id="eTz" type="text" maxlength="20" list="tzList" placeholder="e.g. IST" autocomplete="off">
+        <datalist id="tzList">
+          <option value="IST"></option>
+          <option value="AST"></option>
+          <option value="GMT"></option>
+          <option value="UTC"></option>
+          <option value="EST"></option>
+          <option value="PST"></option>
+        </datalist>
+      </div>
+      <div class="field"><label for="eLoc">Location (optional)</label><input id="eLoc" type="text" maxlength="80" autocomplete="off"></div>
+      <div class="field"><label for="eBy">Conducted by (optional)</label><input id="eBy" type="text" maxlength="80" autocomplete="off"></div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="eDesc">Description (optional) · one point per line</label>
+      <textarea id="eDesc" rows="4" maxlength="500" placeholder="Point 1&#10;Point 2&#10;Point 3"></textarea>
+    </div>
+    <p class="formerr" id="evErr" hidden></p>
+    <div class="actions">
+      <button type="button" class="primary" id="btnSaveEvent">Add event</button>
+      <button type="button" class="ghost" id="btnCancelEdit" hidden>Cancel</button>
+    </div>
+  </section>
+  <p class="hint" id="evCount"></p>
+  <div class="evgrid" id="evGrid"></div>
+  <p class="empty" id="evEmpty" hidden>No events yet.</p>
+  <p class="formerr" id="evLoadErr" hidden>Could not load events. Check your connection and Firestore rules.</p>
+</main>
+
+<main class="wrap" id="usersPage" hidden>
+  <h1 class="pagetitle">Users</h1>
+  <p class="hint" id="usersMsg"></p>
+  <div class="layout">
+    <section class="panel">
+      <h2>Agents</h2>
+      <ul class="histlist" id="userList"></ul>
+    </section>
+    <section class="panel">
+      <h2 id="repTitle">Daily reports</h2>
+      <p class="hint" id="repMsg">Select an agent to see their daily totals.</p>
+      <div class="tablescroll"><table class="admtable" id="repTable" hidden>
+        <thead><tr><th>Date</th><th class="num">SF</th><th class="num">Not SF</th><th class="num">Disc.</th><th class="num">Total</th></tr></thead>
+        <tbody id="repBody"></tbody>
+      </table></div>
+    </section>
+  </div>
+</main>
+
+<p class="poweredby">Powered by <strong>Spehesara - Dot Select Solutions</strong></p>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="admin.js?v=20261111b"></script>
+</body>
+</html>

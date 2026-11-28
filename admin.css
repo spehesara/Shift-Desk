@@ -1,0 +1,28 @@
+/* Admin panel only. Loaded by admin.html after styles.css, which holds the shared theme, top navigation, panels and event cards. */
+
+/* page spacing: the clock section sits under the fixed top nav, the pages follow it */
+.admclock { margin-bottom: 4px; }
+#eventsPage, #usersPage { padding-top: 0; }
+
+/* event form */
+.field textarea { background: var(--deep); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; width: 100%; font: inherit; color: inherit; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .7; }
+
+/* admin event cards */
+.evcard.past { opacity: .55; }
+.evcard .evinfo { margin-bottom: 10px; }
+.evpoints { margin: 0 0 4px; }
+
+/* edit / delete buttons */
+.evactions { display: flex; gap: 8px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+
+/* admin tables */
+.tablescroll { overflow-x: auto; }
+.admtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.admtable th { text-align: left; font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; padding: 6px; }
+.admtable td { padding: 9px 6px; border-top: 1px solid var(--line); }
+.admtable .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.admtable tbody tr:hover td { background: var(--tile); }
+
+/* the admin page has no hero header, so give the clock the same size as the dashboard */
+.admclock .clock { font-size: clamp(2.6rem, 7vw, 4.4rem); }
